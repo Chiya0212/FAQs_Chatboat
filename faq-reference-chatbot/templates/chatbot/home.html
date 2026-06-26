@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Home | FAQ Reference Chatbot{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <h1>FAQ Reference Chatbot</h1>
+    <p class="hero-subtitle">
+        Ask questions about any topic and get instant answers from our FAQ knowledge base.
+        Powered by NLTK preprocessing and cosine similarity matching.
+    </p>
+    <div class="hero-actions">
+        <a href="{% url 'chatbot:topic_list' %}" class="btn btn-primary">Browse Topics</a>
+        <a href="{% url 'chatbot:topic_create' %}" class="btn btn-secondary">Add New Topic</a>
+    </div>
+</section>
+
+<section class="features">
+    <div class="feature-card">
+        <h3>Collect FAQs</h3>
+        <p>Organize questions and answers by topic or product.</p>
+    </div>
+    <div class="feature-card">
+        <h3>NLP Processing</h3>
+        <p>Tokenize, clean, lemmatize, and remove stopwords using NLTK.</p>
+    </div>
+    <div class="feature-card">
+        <h3>Smart Matching</h3>
+        <p>Find the best answer using TF-IDF and cosine similarity.</p>
+    </div>
+</section>
+{% endblock %}

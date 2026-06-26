@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Topics | FAQ Reference Chatbot{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <h1>Topics</h1>
+    <a href="{% url 'chatbot:topic_create' %}" class="btn btn-primary">Add Topic</a>
+</section>
+
+{% if topics %}
+<ul class="topic-grid">
+    {% for topic in topics %}
+    <li class="topic-card">
+        <h2>{{ topic.name }}</h2>
+        <p>{{ topic.description|default:"No description provided."|truncatewords:20 }}</p>
+        <div class="card-actions">
+            <a href="{% url 'chatbot:chat' topic.id %}" class="btn btn-primary">Chat</a>
+            <a href="{% url 'chatbot:faq_list' topic.id %}" class="btn btn-secondary">View FAQs</a>
+            <a href="{% url 'chatbot:faq_create' topic.id %}" class="btn btn-outline">Add FAQ</a>
+        </div>
+    </li>
+    {% endfor %}
+</ul>
+{% else %}
+<div class="empty-state">
+    <p>No topics yet. Create one to start building your FAQ knowledge base.</p>
+    <a href="{% url 'chatbot:topic_create' %}" class="btn btn-primary">Create First Topic</a>
+</div>
+{% endif %}
+{% endblock %}

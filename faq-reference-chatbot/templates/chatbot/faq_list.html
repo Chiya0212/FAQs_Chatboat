@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}{{ topic.name }} FAQs | FAQ Reference Chatbot{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div>
+        <h1>{{ topic.name }}</h1>
+        <p class="page-subtitle">{{ topic.description }}</p>
+    </div>
+    <div class="header-actions">
+        <a href="{% url 'chatbot:chat' topic.id %}" class="btn btn-primary">Open Chat</a>
+        <a href="{% url 'chatbot:faq_create' topic.id %}" class="btn btn-secondary">Add FAQ</a>
+    </div>
+</section>
+
+{% if faqs %}
+<ul class="faq-list">
+    {% for faq in faqs %}
+    <li class="faq-item">
+        <h3>{{ faq.question }}</h3>
+        <p>{{ faq.answer }}</p>
+    </li>
+    {% endfor %}
+</ul>
+{% else %}
+<div class="empty-state">
+    <p>No FAQs for this topic yet.</p>
+    <a href="{% url 'chatbot:faq_create' topic.id %}" class="btn btn-primary">Add First FAQ</a>
+</div>
+{% endif %}
+
+<a href="{% url 'chatbot:topic_list' %}" class="back-link">&larr; Back to Topics</a>
+{% endblock %}

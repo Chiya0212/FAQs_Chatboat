@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Chat - {{ topic.name }} | FAQ Reference Chatbot{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/chat.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="chat-page">
+    <div class="chat-header">
+        <div>
+            <h1>{{ topic.name }}</h1>
+            <p>Ask a question and get the best matching FAQ answer.</p>
+        </div>
+        <a href="{% url 'chatbot:faq_list' topic.id %}" class="btn btn-secondary">View All FAQs</a>
+    </div>
+
+    <div class="chat-container" id="chat-container"
+         data-topic-id="{{ topic.id }}"
+         data-api-url="{% url 'chatbot:chat_api' topic.id %}">
+        <div class="chat-messages" id="chat-messages">
+            <div class="message bot-message">
+                <div class="message-bubble">
+                    Hello! I'm your FAQ assistant for <strong>{{ topic.name }}</strong>.
+                    Type your question below and I'll find the best answer.
+                </div>
+            </div>
+        </div>
+
+        <form class="chat-input-form" id="chat-form">
+            {% csrf_token %}
+            <input type="text"
+                   id="chat-input"
+                   class="chat-input"
+                   placeholder="Type your question here..."
+                   autocomplete="off"
+                   required>
+            <button type="submit" class="btn btn-primary chat-send-btn" id="send-btn">Send</button>
+        </form>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/chat.js' %}"></script>
+{% endblock %}
